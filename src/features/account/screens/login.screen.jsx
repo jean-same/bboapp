@@ -13,12 +13,20 @@ import {
   AuthButton,
 } from "../components/login.styles";
 
+import { useSelector } from "react-redux";
+
+import { test } from "../../../store/test/test.selector";
+
 import { colors } from "../../../infrastructure/theme/colors";
 
 const LoginScreen = ({ navigation }) => {
   const [userName, setUserName] = useState("");
   const [password, setPassword] = useState("");
   const [showLoader, setShowLoader] = useState(false);
+
+  const testSelect = useSelector(test);
+
+  console.log(testSelect.isTest);
 
   return (
     <LoginRoot>

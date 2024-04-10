@@ -1,9 +1,11 @@
 import "react-native-gesture-handler";
 import { StatusBar as ExpoStatusBar } from "expo-status-bar";
-import { StyleSheet, Text, View } from "react-native";
-
 import React from "react";
 import { ThemeProvider } from "styled-components/native";
+import { Provider } from "react-redux";
+import { PersistGate } from "redux-persist/integration/react";
+
+import { store, persistor } from "./src/store/store";
 
 import { theme } from "./src/infrastructure/theme";
 import { Navigation } from "./src/infrastructure/navigation";
@@ -11,19 +13,14 @@ import { Navigation } from "./src/infrastructure/navigation";
 export default function App() {
   return (
     <>
-      <ThemeProvider theme={theme}>
-        <Navigation />
-      </ThemeProvider>
-      <ExpoStatusBar style="auto" />
+      <Provider store={store}>
+        <PersistGate loading={null} persistor={persistor}>
+          <ThemeProvider theme={theme}>
+            <Navigation />
+          </ThemeProvider>
+          <ExpoStatusBar style="auto" />
+        </PersistGate>
+      </Provider>
     </>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: "#fff",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-});

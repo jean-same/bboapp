@@ -38,7 +38,6 @@ const authSlice = createSlice({
         state.loading = true;
       })
       .addCase(loginThunk.fulfilled, (state, action) => {
-        console.log("action.payload", action.payload.token);
         return {
           ...state,
           isAuthenticated: true,
@@ -51,7 +50,6 @@ const authSlice = createSlice({
         };
       })
       .addCase(loginThunk.rejected, (state, action) => {
-        console.log("action.error", action.payload);
         state.isAuthenticated = false;
         state.user = null;
         state.loading = false;

@@ -1,8 +1,8 @@
 import React from "react";
 import { useIsFocused } from "@react-navigation/native";
 import { useDispatch, useSelector } from "react-redux";
-//import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
-import { createMaterialBottomTabNavigator } from "@react-navigation/material-bottom-tabs";
+import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
+//import { createMaterialBottomTabNavigator } from "@react-navigation/material-bottom-tabs";
 import { Ionicons } from "@expo/vector-icons";
 
 import {
@@ -15,8 +15,8 @@ import { colors } from "../theme/colors";
 
 import { UserProfileScreen } from "../../features/profile/screens/user-profile.screen";
 
-//const Tab = createBottomTabNavigator();
-const Tab = createMaterialBottomTabNavigator();
+const Tab = createBottomTabNavigator();
+//const Tab = createMaterialBottomTabNavigator();
 
 const TAB_ICON = {
   Home: "home",
@@ -30,6 +30,14 @@ const createScreenOptions = ({ route }) => {
     tabBarIcon: ({ color }) => (
       <Ionicons name={iconName} color={color} size={26} />
     ),
+    tabBarActiveTintColor: colors.brand.primary,
+    tabBarInactiveTintColor: "gray",
+    tabBarActiveBackgroundColor: colors.ui.tertiary,
+    //headerShown: false,
+    tabBarLabelPosition: "beside-icon",
+    tabBarLabelStyle: {
+      fontSize: 16,
+    },
   };
 };
 
@@ -64,14 +72,6 @@ export const AppNavigator = ({ navigation }) => {
           console.log("focus");
         },
       })}
-      initialRouteName="Home"
-      shifting={true}
-      labeled={false}
-      barStyle={{
-        backgroundColor: colors.brand.primary,
-      }}
-      activeColor={colors.brand.primary}
-      inactiveColor="#A9A9A9"
       screenOptions={createScreenOptions}
     >
       <Tab.Screen name="Home" component={RestaurantsNavigator} />

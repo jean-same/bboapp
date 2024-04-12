@@ -9,13 +9,9 @@ import { isTokenValid } from "../../utils/jwt-utils";
 const loadUserFromAsyncStorage = async (store) => {
   try {
     const user = await getUser();
-    console.log("user in app init", user);
     if (user) {
-      console.log("user in app init exist", user);
       if (user && isTokenValid(user.token)) {
-        console.log("user in app init token valid", user);
         store.dispatch(setUser(user));
-        console.log("user in app init token valid", user);
       }
     } else {
       store.dispatch(reset());

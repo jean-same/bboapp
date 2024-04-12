@@ -1,14 +1,27 @@
-import styled from "styled-components/native";
+import styled, { css } from "styled-components/native";
 import { StatusBar } from "react-native";
 import { Button } from "react-native-paper";
 import { Ionicons } from "@expo/vector-icons";
 
 import { colors } from "../../../infrastructure/theme/colors";
 
+export const AuthContainer = styled.View`
+  margin-top: 20px;
+  height: 40px;
+`;
+
 export const AuthButton = styled(Button).attrs({
   buttonColor: colors.brand.primary,
 })`
   padding: ${(props) => props.theme.space[0]};
+
+  background-color: ${(props) => props.buttonColor};
+
+  ${(props) =>
+    props.disabled &&
+    css`
+      background-color: rgba(228, 0, 43, 0.5);
+    `}
 `;
 
 export const LoginRoot = styled.View`
@@ -58,11 +71,10 @@ export const InputIcon = styled(Ionicons).attrs(({ name, size }) => ({
   color: "black",
 }))`
   margin-right: 10px;
-  margin-bottom: 10px;
+  margin-bottom: 0;
 `;
 
 export const LoginInput = styled.TextInput`
-  margin-bottom: 20px;
   background-color: transparent;
   border-bottom-width: 1px;
   border-bottom-color: #e0e0e0;
@@ -71,4 +83,19 @@ export const LoginInput = styled.TextInput`
   height: 40px;
   line-height: 40px;
   width: 90%;
+`;
+
+export const ErrorContainer = styled.View`
+  width: 100%;
+  align-items: center;
+  align-self: center;
+  background-color: ${colors.brand.primary};
+  color: #fff;
+  margin-top: ${(props) => props.theme.space[0]};
+  border-radius: 0 0 4px 4px;
+`;
+
+export const ErrorText = styled.Text`
+  color: #fff;
+  font-size: ${(props) => props.theme.fontSizes.body};
 `;

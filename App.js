@@ -10,6 +10,8 @@ import { store, persistor } from "./src/store/store";
 import { theme } from "./src/infrastructure/theme";
 import { Navigation } from "./src/infrastructure/navigation";
 
+store.dispatch({ type: "APP_INIT" });
+
 export default function App() {
   return (
     <>

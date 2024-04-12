@@ -3,11 +3,14 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { configureStore } from "@reduxjs/toolkit";
 import logger from "redux-logger";
 
+import { authMiddleware, tokenVerification } from "./middleware/authMiddleware";
+
 import { rootReducer } from "./root-reducer";
 
 const persistConfig = {
   key: "root",
   storage: AsyncStorage,
+  whitelist: ["auth"],
 };
 
 const persistedReducer = persistReducer(persistConfig, rootReducer);
@@ -23,6 +26,8 @@ export const store = configureStore({
       middleware.push(logger);
     }
 
+    middleware.push(authMiddleware);
+    //middleware.push(tokenVerification);
     return middleware;
   },
 });

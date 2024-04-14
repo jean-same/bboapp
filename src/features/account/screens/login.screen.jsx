@@ -106,7 +106,7 @@ const LoginScreen = ({ navigation }) => {
             <Controller
               control={control}
               name="email"
-              defaultValue="techfr@boxoffice.com"
+              defaultValue=""
               render={({ field }) => (
                 <>
                   <IconInputContainer>
@@ -127,7 +127,7 @@ const LoginScreen = ({ navigation }) => {
             <Controller
               control={control}
               name="password"
-              defaultValue="Uy6@H7@rn8g4Y@"
+              defaultValue=""
               render={({ field }) => (
                 <>
                   <IconInputContainer>

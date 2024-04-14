@@ -1,5 +1,4 @@
 import React from "react";
-import { useIsFocused } from "@react-navigation/native";
 import { useDispatch, useSelector } from "react-redux";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 //import { createMaterialBottomTabNavigator } from "@react-navigation/material-bottom-tabs";
@@ -13,6 +12,7 @@ import { isTokenValid } from "../../utils/jwt-utils";
 import { logoutThunk } from "../../store/auth/auth.thunk";
 import { colors } from "../theme/colors";
 
+import HomeScreen from "../../features/home/screens/home.screen";
 import { UserProfileScreen } from "../../features/profile/screens/user-profile.screen";
 
 const Tab = createBottomTabNavigator();
@@ -41,14 +41,7 @@ const createScreenOptions = ({ route }) => {
   };
 };
 
-const RestaurantsNavigator = () => {
-  return null;
-};
 const SettingsNavigator = () => {
-  return null;
-};
-
-const MyAccountNavigator = () => {
   return null;
 };
 
@@ -74,7 +67,7 @@ export const AppNavigator = ({ navigation }) => {
       })}
       screenOptions={createScreenOptions}
     >
-      <Tab.Screen name="Home" component={RestaurantsNavigator} />
+      <Tab.Screen name="Home" component={HomeScreen} />
       <Tab.Screen name="Settings" component={SettingsNavigator} />
       <Tab.Screen name="Profile" component={UserProfileScreen} />
     </Tab.Navigator>

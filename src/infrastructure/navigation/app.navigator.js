@@ -1,5 +1,7 @@
 import React from "react";
 import { useDispatch, useSelector } from "react-redux";
+import { getFocusedRouteNameFromRoute } from "@react-navigation/native";
+
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 //import { createMaterialBottomTabNavigator } from "@react-navigation/material-bottom-tabs";
 import { Ionicons } from "@expo/vector-icons";
@@ -12,14 +14,14 @@ import { isTokenValid } from "../../utils/jwt-utils";
 import { logoutThunk } from "../../store/auth/auth.thunk";
 import { colors } from "../theme/colors";
 
-import HomeScreen from "../../features/home/screens/home.screen";
+import { HomeNavigator } from "./home.navigator";
 import { UserProfileScreen } from "../../features/profile/screens/user-profile.screen";
 
 const Tab = createBottomTabNavigator();
 //const Tab = createMaterialBottomTabNavigator();
 
 const TAB_ICON = {
-  Home: "home",
+  Home: "apps",
   Settings: "settings",
   Profile: "person",
 };
@@ -33,8 +35,8 @@ const createScreenOptions = ({ route }) => {
     tabBarActiveTintColor: colors.brand.primary,
     tabBarInactiveTintColor: "gray",
     tabBarActiveBackgroundColor: colors.ui.tertiary,
-    //headerShown: false,
-    tabBarLabelPosition: "beside-icon",
+    headerShown: false,
+    tabBarShowLabel: false,
     tabBarLabelStyle: {
       fontSize: 16,
     },
@@ -67,7 +69,7 @@ export const AppNavigator = ({ navigation }) => {
       })}
       screenOptions={createScreenOptions}
     >
-      <Tab.Screen name="Home" component={HomeScreen} />
+      <Tab.Screen name="Home" component={HomeNavigator} />
       <Tab.Screen name="Settings" component={SettingsNavigator} />
       <Tab.Screen name="Profile" component={UserProfileScreen} />
     </Tab.Navigator>

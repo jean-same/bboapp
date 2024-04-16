@@ -10,6 +10,7 @@ const SECTION_CONFIG = [
     rights: ["burnCard", "burnedCardReport"],
     iconName: "ticket",
     iconColor: "red",
+    screenName: "UnitCardNavigator",
     developed: true,
   },
   {
@@ -50,6 +51,7 @@ export const CinemaOverviewFeatures = ({ selectedCinema }) => {
             iconSize={66}
             title={section.title}
             description={section.description}
+            screenName={section.screenName}
             disabled={isDisabled}
             hasRight={hasRight}
           />

@@ -1,5 +1,6 @@
 import React from "react";
 import { Ionicons } from "@expo/vector-icons";
+import { useNavigation } from "@react-navigation/native";
 
 import {
   CardTouchableOpacity,
@@ -17,11 +18,15 @@ export const CinemaOverviewFeatureCard = ({
   iconSize,
   title,
   description,
+  screenName,
   disabled,
   hasRight,
 }) => {
+  const navigation = useNavigation();
+
   const handleSectionPress = (sectionName) => {
     console.log(`Navigating to ${sectionName}`);
+    navigation.navigate(screenName);
   };
 
   return (

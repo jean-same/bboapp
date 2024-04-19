@@ -1,10 +1,12 @@
 import React, { useEffect, useState } from "react";
-import { useSelector } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
 import {
   createStackNavigator,
   TransitionPresets,
 } from "@react-navigation/stack";
 import { getFocusedRouteNameFromRoute } from "@react-navigation/native";
+
+import { setSelected } from "../../store/cinema/cinema.reducer";
 
 import { SafeArea } from "../../components/utility/safe-area.component";
 
@@ -21,6 +23,8 @@ const HomeStack = createStackNavigator();
 export const HomeNavigator = ({ route }) => {
   const [userCinemas, setUserCinemas] = useState([]);
   const [selectedCinema, setSelectedCinema] = useState(null);
+
+  const dispatch = useDispatch();
 
   const currentScreen = getFocusedRouteNameFromRoute(route) ?? "Explorateur";
 
@@ -40,6 +44,7 @@ export const HomeNavigator = ({ route }) => {
 
   const handleCinemaChange = (cinema) => {
     setSelectedCinema(cinema);
+    dispatch(setSelected(cinema));
   };
 
   return (
@@ -50,10 +55,17 @@ export const HomeNavigator = ({ route }) => {
         handleCinemaChange={handleCinemaChange}
         currentScreen={currentScreen}
       />
-      <HomeStack.Navigator>
+      <HomeStack.Navigator
+        screenOptions={{
+          headerStyle: {
+            height: 80,
+          },
+        }}
+      >
         <HomeStack.Screen name="Explorateur">
           {(props) => <HomeScreen {...props} selectedCinema={selectedCinema} />}
         </HomeStack.Screen>
+
         <HomeStack.Screen
           name="UnitCardNavigator"
           component={UnitCardNavigator}

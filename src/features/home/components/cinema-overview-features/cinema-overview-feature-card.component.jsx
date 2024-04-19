@@ -25,7 +25,7 @@ export const CinemaOverviewFeatureCard = ({
   const navigation = useNavigation();
 
   const handleSectionPress = (sectionName) => {
-    console.log(`Navigating to ${sectionName}`);
+    //console.log(`Navigating to ${sectionName}`);
     navigation.navigate(screenName);
   };
 

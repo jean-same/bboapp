@@ -1,18 +1,20 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useCallback } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import {
   createStackNavigator,
   TransitionPresets,
 } from "@react-navigation/stack";
-import { getFocusedRouteNameFromRoute } from "@react-navigation/native";
-
-import { setSelected } from "../../store/cinema/cinema.reducer";
+import {
+  getFocusedRouteNameFromRoute,
+  useFocusEffect,
+} from "@react-navigation/native";
 
 import { SafeArea } from "../../components/utility/safe-area.component";
+import CinemaPicker from "../../features/home/components/cinema-picker/cinema-picker.component";
 
 import { selectUser } from "../../store/auth/auth.selector";
-
-import CinemaPicker from "../../features/home/components/cinema-picker/cinema-picker.component";
+import { setSelected } from "../../store/cinema/cinema.reducer";
+import { setCurrentNestedScreenName } from "../../store/screen-name/nested-screen-name.reducer";
 
 import { HomeScreen } from "../../features/home/screens/home.screen";
 
@@ -46,6 +48,15 @@ export const HomeNavigator = ({ route }) => {
     setSelectedCinema(cinema);
     dispatch(setSelected(cinema));
   };
+
+  useFocusEffect(
+    useCallback(() => {
+      if (currentScreen === "Explorateur") {
+        dispatch(setCurrentNestedScreenName(null));
+        return () => {};
+      }
+    }, [currentScreen])
+  );
 
   return (
     <SafeArea>

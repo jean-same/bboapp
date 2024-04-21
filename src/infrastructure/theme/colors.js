@@ -15,7 +15,9 @@ export const colors = {
   },
   bg: {
     primary: "#e4002b",
+    light: "#FFEBEB",
     secondary: "#F5F5F5",
+    tertiary: "#F1F1F1",
   },
   text: {
     primary: "#262626",

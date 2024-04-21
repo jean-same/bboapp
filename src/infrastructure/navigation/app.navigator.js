@@ -64,7 +64,6 @@ export const AppNavigator = ({ navigation }) => {
           ) {
             dispatch(logoutThunk());
           }
-          console.log("focus");
         },
       })}
       screenOptions={createScreenOptions}

@@ -10,7 +10,7 @@ import { rootReducer } from "./root-reducer";
 const persistConfig = {
   key: "root",
   storage: AsyncStorage,
-  whitelist: ["auth"],
+  whitelist: ["auth", "nestedScreenName"],
 };
 
 const persistedReducer = persistReducer(persistConfig, rootReducer);

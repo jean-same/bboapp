@@ -4,6 +4,7 @@ import React from "react";
 import { ThemeProvider } from "styled-components/native";
 import { Provider } from "react-redux";
 import { PersistGate } from "redux-persist/integration/react";
+import { Provider as PaperProvider } from "react-native-paper";
 
 import { store, persistor } from "./src/store/store";
 
@@ -18,7 +19,9 @@ export default function App() {
       <Provider store={store}>
         <PersistGate loading={null} persistor={persistor}>
           <ThemeProvider theme={theme}>
-            <Navigation />
+            <PaperProvider>
+              <Navigation />
+            </PaperProvider>
           </ThemeProvider>
           <ExpoStatusBar style="auto" />
         </PersistGate>

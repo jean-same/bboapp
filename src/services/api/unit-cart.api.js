@@ -38,3 +38,30 @@ export const burn = async ({ cinemaId, cardNumber, token }) => {
     throw error;
   }
 };
+
+export const getScanReportCardDetails = async ({
+  cinemaId,
+  token,
+  startDate,
+  endDate,
+}) => {
+  try {
+    const response = await axios.get(
+      `${host}/api/cinema/${cinemaId}/card/scan/reporting/per-period/detail`,
+      {
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        params: {
+          startDate,
+          endDate,
+        },
+      }
+    );
+
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
+};

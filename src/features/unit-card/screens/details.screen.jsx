@@ -17,8 +17,9 @@ import { DetailsDataTableComponent } from "../components/details-data-table.comp
 
 import { ScreenContainerComponent } from "../../../components/screen/screen-container.component";
 
+import { ScreenTitle } from "../components/styles";
+
 import {
-  DetailsScreenTitle,
   DetailsScreenContainer,
   LoaderContainer,
 } from "../components/details.styles";
@@ -99,43 +100,41 @@ export const DetailsScreen = () => {
   }, [startDate, endDate, cinemaSelected]);
 
   return (
-    <ScrollView>
-      <ScreenContainerComponent>
-        <DetailsScreenTitle>Details des cartes scannées</DetailsScreenTitle>
-        <DetailsScreenContainer>
-          <Button
-            onPress={() => setOpen(true)}
-            uppercase={false}
-            mode="contained-tonal"
-            icon="calendar"
-            buttonColor="#E0E0E0"
-            style={{ borderRadius: 10, width: "100%" }}
-          >
-            <Text>
-              Du {moment(startDate).format("DD MMMM YYYY")} au{" "}
-              {moment(endDate).format("DD MMMM YYYY")}
-            </Text>
-          </Button>
-          <DateRangePickerComponent
-            startDate={startDate}
-            endDate={endDate}
-            onConfirm={onConfirm}
-            open={open}
-            setOpen={setOpen}
-          />
-          {loading ? (
-            <LoaderContainer>
-              <ActivityIndicator
-                animating={true}
-                size="large"
-                color={colors.bg.primary}
-              />
-            </LoaderContainer>
-          ) : (
-            <DetailsDataTableComponent data={data} />
-          )}
-        </DetailsScreenContainer>
-      </ScreenContainerComponent>
-    </ScrollView>
+    <ScreenContainerComponent>
+      <ScreenTitle>Details des cartes scannées</ScreenTitle>
+      <DetailsScreenContainer>
+        <Button
+          onPress={() => setOpen(true)}
+          uppercase={false}
+          mode="contained-tonal"
+          icon="calendar"
+          buttonColor="#E0E0E0"
+          style={{ borderRadius: 10, width: "100%" }}
+        >
+          <Text>
+            Du {moment(startDate).format("DD MMMM YYYY")} au{" "}
+            {moment(endDate).format("DD MMMM YYYY")}
+          </Text>
+        </Button>
+        <DateRangePickerComponent
+          startDate={startDate}
+          endDate={endDate}
+          onConfirm={onConfirm}
+          open={open}
+          setOpen={setOpen}
+        />
+        {loading ? (
+          <LoaderContainer>
+            <ActivityIndicator
+              animating={true}
+              size="large"
+              color={colors.bg.primary}
+            />
+          </LoaderContainer>
+        ) : (
+          <DetailsDataTableComponent data={data} />
+        )}
+      </DetailsScreenContainer>
+    </ScreenContainerComponent>
   );
 };

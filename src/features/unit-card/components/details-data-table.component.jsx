@@ -4,12 +4,9 @@ import { DataTable, Searchbar } from "react-native-paper";
 import { SvgXml } from "react-native-svg";
 import moment from "moment";
 
-import {
-  emptyBoxSvg,
-  EmptyBoxContainer,
-  EmptyBoxText,
-  DetailsDataTableContainer,
-} from "./details.styles";
+import { EmptyBoxSvg, EmptyBoxContainer, EmptyBoxText } from "./styles";
+
+import { DetailsDataTableContainer } from "./details.styles";
 
 export const DetailsDataTableComponent = ({ data }) => {
   const [page, setPage] = useState(0);
@@ -71,7 +68,7 @@ export const DetailsDataTableComponent = ({ data }) => {
       />
       {filteredData.length === 0 ? (
         <EmptyBoxContainer>
-          <SvgXml xml={emptyBoxSvg} width="120" height="120" />
+          <SvgXml xml={EmptyBoxSvg} width="120" height="120" />
           <EmptyBoxText>Aucun résultat</EmptyBoxText>
         </EmptyBoxContainer>
       ) : (

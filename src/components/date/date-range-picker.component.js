@@ -21,6 +21,7 @@ export const DateRangePickerComponent = ({
   onConfirm,
   open,
   setOpen,
+  validRange = null,
 }) => {
   const adjustTime = (date, isEndOfDay = false) => {
     return (
@@ -50,6 +51,12 @@ export const DateRangePickerComponent = ({
       setOpen(false);
     }
   };
+
+  if (!validRange) {
+    validRange = {
+      endDate: moment().toDate(),
+    };
+  }
 
   registerTranslation("fr", {
     ok: "Confirmer",
@@ -89,9 +96,7 @@ export const DateRangePickerComponent = ({
         editIcon="pencil"
         calendarIcon="calendar"
         presentationStyle="pageSheet"
-        validRange={{
-          endDate: moment().toDate(),
-        }}
+        validRange={validRange}
       />
     </PaperProvider>
   );

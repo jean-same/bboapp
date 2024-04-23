@@ -11,8 +11,9 @@ import { colors } from "../../../infrastructure/theme/colors";
 
 import { check, burn } from "../../../services/api/unit-cart.api";
 
+import { ScreenTitle } from "../components/styles";
+
 import {
-  ScanScreenTitle,
   ScanScreenContainer,
   FillInputChoiceContainer,
   FillInputChoiceButton,
@@ -147,7 +148,7 @@ export const ScanScreen = () => {
 
   return (
     <ScrollView>
-      <ScanScreenTitle>Validation des cartes unitaires</ScanScreenTitle>
+      <ScreenTitle>Validation des cartes unitaires</ScreenTitle>
       <ScanScreenContainer>
         <CardInfoComponent cardInfo={cardInfo} />
         {showLoader && <LoadingComponent message={loaderMessage} />}

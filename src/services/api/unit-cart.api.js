@@ -65,3 +65,30 @@ export const getScanReportCardDetails = async ({
     throw error;
   }
 };
+
+export const getScanCardReportPerPeriodForOneCinema = async ({
+  cinemaId,
+  token,
+  startDate,
+  endDate,
+}) => {
+  try {
+    const response = await axios.get(
+      `${host}/api/cinema/${cinemaId}/card/scan/reporting/per-period`,
+      {
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        params: {
+          startDate,
+          endDate,
+        },
+      }
+    );
+
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
+};

@@ -28,11 +28,6 @@ import { selectError } from "../../../store/auth/auth.selector";
 
 import { colors } from "../../../infrastructure/theme/colors";
 
-import {
-  selectUser,
-  selectIsAuthenticated,
-} from "../../../store/auth/auth.selector";
-
 const validationSchema = Yup.object().shape({
   email: Yup.string().email("Invalid email").required("Email is required"),
   password: Yup.string().required("Password is required"),
@@ -44,35 +39,10 @@ const LoginScreen = ({ navigation }) => {
   const dispatch = useDispatch();
 
   const error = useSelector(selectError);
-  const isAuthenticated = useSelector(selectIsAuthenticated);
-
-  const toastSuccess = () => {
-    Toast.show({
-      type: "success",
-      position: "top",
-      text2: "Login successful",
-      visibilityTime: 4000,
-      autoHide: true,
-    });
-
-    setShowLoader(false);
-  };
-
-  const toastError = (errorMessage) => {
-    Toast.show({
-      type: "error",
-      position: "top",
-      text2: errorMessage,
-      visibilityTime: 4000,
-      autoHide: true,
-    });
-
-    setShowLoader(false);
-  };
 
   useEffect(() => {
     if (error) {
-      toastError(error);
+      toastMessage("error", error);
       dispatch(reset());
     }
   }, [error]);
@@ -90,9 +60,24 @@ const LoginScreen = ({ navigation }) => {
     setShowLoader(true);
     dispatch(loginThunk(data)).then((result) => {
       if (result.payload && result.payload.token) {
-        toastSuccess();
+        toastMessage("success", "Login successful");
       }
     });
+  };
+
+  const toastMessage = (type, message) => {
+    Toast.show({
+      type,
+      position: "top",
+      text2: message,
+      visibilityTime: 4000,
+      autoHide: true,
+    });
+    setShowLoader(false);
+  };
+
+  const handleFieldChange = (text) => {
+    return text.trim();
   };
 
   return (
@@ -113,7 +98,9 @@ const LoginScreen = ({ navigation }) => {
                     <InputIcon name="person-outline" size={18} />
                     <LoginInput
                       value={field.value}
-                      onChangeText={field.onChange}
+                      onChangeText={(text) =>
+                        field.onChange(handleFieldChange(text))
+                      }
                     />
                   </IconInputContainer>
                   <ErrorContainer>
@@ -135,7 +122,9 @@ const LoginScreen = ({ navigation }) => {
                     <LoginInput
                       secureTextEntry
                       value={field.value}
-                      onChangeText={field.onChange}
+                      onChangeText={(text) =>
+                        field.onChange(handleFieldChange(text))
+                      }
                     />
                   </IconInputContainer>
                   <ErrorContainer>

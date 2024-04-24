@@ -1,9 +1,9 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import { login } from "../../services/api/authApi";
+import { login } from "../../services/api/auth.api";
 import {
   saveUser,
   removeUser,
-} from "../../services/asyncStorage/auth.async.storage";
+} from "../../services/async-storage/auth.async.storage";
 
 export const loginThunk = createAsyncThunk(
   "auth/login",

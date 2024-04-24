@@ -1,7 +1,7 @@
 import {
   getUser,
   removeUser,
-} from "../../services/asyncStorage/auth.async.storage";
+} from "../../services/async-storage/auth.async.storage";
 import { setUser, reset } from "../auth/auth.reducer";
 import logoutThunk from "../auth/auth.thunk";
 import { isTokenValid } from "../../utils/jwt-utils";

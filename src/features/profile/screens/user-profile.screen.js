@@ -1,5 +1,4 @@
-import React, { useContext, useCallback, useState } from "react";
-import { TouchableOpacity } from "react-native";
+import React from "react";
 
 import styled from "styled-components/native";
 import { useDispatch, useSelector } from "react-redux";

@@ -4,16 +4,16 @@ import { Ionicons } from "@expo/vector-icons";
 
 export const CardTouchableOpacity = styled(TouchableOpacity)`
   background-color: ${(props) => (props.disabled ? "#ccc" : "#fff")};
-  border-radius: 5px 20px 5px 20px;
+  border-radius: 20px;
   padding: 15px;
   margin-bottom: 10px;
   margin-top: 10px;
-  width: 90%;
+  width: 85%;
   align-self: center;
   position: relative;
   elevation: ${(props) => (props.disabled ? 0 : 2)};
   box-shadow: ${(props) =>
-    props.disabled ? "none" : "0 2px 3.84px rgba(0, 0, 0, 0.25)"};
+    props.disabled ? "none" : "0 2px 3.84px rgba(0, 0, 0, 0.55)"};
 `;
 
 export const CardContent = styled.View`

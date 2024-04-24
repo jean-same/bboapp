@@ -1,5 +1,5 @@
 import React, { useMemo } from "react";
-import { View } from "react-native";
+import { FlatList } from "react-native";
 import { FadeInView } from "../../../../components/animations/fade.animation";
 import { CinemaOverviewFeatureCard } from "./cinema-overview-feature-card.component";
 
@@ -43,22 +43,31 @@ export const CinemaOverviewFeatures = ({ selectedCinema }) => {
     return SECTION_CONFIG.map((section) => {
       const hasRight = section.rights.some((right) => userRights[right]);
       const isDisabled = !(hasRight && section.developed);
-      return (
-        <FadeInView key={section.title}>
-          <CinemaOverviewFeatureCard
-            iconName={section.iconName}
-            iconColor={section.iconColor}
-            iconSize={66}
-            title={section.title}
-            description={section.description}
-            screenName={section.screenName}
-            disabled={isDisabled}
-            hasRight={hasRight}
-          />
-        </FadeInView>
-      );
+      return {
+        key: section.title,
+        renderItem: () => (
+          <FadeInView>
+            <CinemaOverviewFeatureCard
+              iconName={section.iconName}
+              iconColor={section.iconColor}
+              iconSize={66}
+              title={section.title}
+              description={section.description}
+              screenName={section.screenName}
+              disabled={isDisabled}
+              hasRight={hasRight}
+            />
+          </FadeInView>
+        ),
+      };
     });
   }, [userRights]);
 
-  return <View>{userSections}</View>;
+  return (
+    <FlatList
+      data={userSections}
+      renderItem={({ item }) => item.renderItem()}
+      keyExtractor={(item) => item.key}
+    />
+  );
 };

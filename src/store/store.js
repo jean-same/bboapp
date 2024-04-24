@@ -3,7 +3,10 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { configureStore } from "@reduxjs/toolkit";
 import logger from "redux-logger";
 
-import { authMiddleware, tokenVerification } from "./middleware/authMiddleware";
+import {
+  authMiddleware,
+  tokenVerification,
+} from "./middleware/auth-middleware";
 
 import { rootReducer } from "./root-reducer";
 

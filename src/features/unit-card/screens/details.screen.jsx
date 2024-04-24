@@ -1,13 +1,10 @@
 import React, { useState, useEffect } from "react";
-import { View } from "react-native";
-import { ScrollView } from "react-native";
 import { useSelector } from "react-redux";
 import { Button, ActivityIndicator, Text } from "react-native-paper";
 import Toast from "toastify-react-native";
 import moment from "moment";
 import "moment/locale/fr";
 import "moment-timezone";
-import { Ionicons } from "@expo/vector-icons";
 import { selectUser } from "../../../store/auth/auth.selector";
 import { selected } from "../../../store/cinema/cinema.selector";
 

@@ -49,15 +49,14 @@ export const LogoImage = styled.Image.attrs({
 export const LoginContainer = styled.View`
   background-color: #fff;
   border-radius: 5px;
-  padding: 15px;
+  padding: 15px 10px;
   width: 80%;
-  max-width: 400px;
   margin-top: auto;
   margin-bottom: auto;
 `;
 
 export const LoginForm = styled.View`
-  padding: 20px;
+  padding: 10px;
 `;
 
 export const IconInputContainer = styled.View`

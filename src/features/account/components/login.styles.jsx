@@ -35,7 +35,6 @@ export const LogoContainer = styled.View`
   position: absolute;
   top: 0;
   width: 95%;
-  align-items: center;
 `;
 
 export const LogoImage = styled.Image.attrs({

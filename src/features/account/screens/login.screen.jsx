@@ -4,7 +4,7 @@ import { useForm, Controller } from "react-hook-form";
 import * as Yup from "yup";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useDispatch, useSelector } from "react-redux";
-import Toast from "react-native-toast-message";
+import Toast from "toastify-react-native";
 
 import { SafeArea } from "../../../components/utility/safe-area.component";
 import {
@@ -29,8 +29,8 @@ import { selectError } from "../../../store/auth/auth.selector";
 import { colors } from "../../../infrastructure/theme/colors";
 
 const validationSchema = Yup.object().shape({
-  email: Yup.string().email("Invalid email").required("Email is required"),
-  password: Yup.string().required("Password is required"),
+  email: Yup.string().email("Email invalide").required("Email requis"),
+  password: Yup.string().required("Mot de passe requis"),
 });
 
 const LoginScreen = ({ navigation }) => {
@@ -60,19 +60,17 @@ const LoginScreen = ({ navigation }) => {
     setShowLoader(true);
     dispatch(loginThunk(data)).then((result) => {
       if (result.payload && result.payload.token) {
-        toastMessage("success", "Login successful");
+        toastMessage("success", "Connexion réussie");
       }
     });
   };
 
   const toastMessage = (type, message) => {
-    Toast.show({
-      type,
-      position: "top",
-      text2: message,
-      visibilityTime: 4000,
-      autoHide: true,
-    });
+    if (type === "error") {
+      Toast.error(message);
+    } else {
+      Toast.success(message);
+    }
     setShowLoader(false);
   };
 

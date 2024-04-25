@@ -17,11 +17,11 @@ export const login = async ({ email, password }) => {
     return response.data;
   } catch (error) {
     if (error.response?.status === 401) {
-      throw new Error("Invalid email or password");
+      throw new Error("Email ou mot de passe incorrect");
     } else if (error.response?.status === 500) {
-      throw new Error("Server error");
+      throw new Error("Erreur serveur");
     } else {
-      throw new Error("Login failed");
+      throw new Error("Connexion echouée");
     }
   }
 };

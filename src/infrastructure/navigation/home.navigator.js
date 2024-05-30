@@ -1,9 +1,6 @@
 import React, { useEffect, useState, useCallback } from "react";
 import { useSelector, useDispatch } from "react-redux";
-import {
-  createStackNavigator,
-  TransitionPresets,
-} from "@react-navigation/stack";
+import { createStackNavigator } from "@react-navigation/stack";
 import {
   getFocusedRouteNameFromRoute,
   useFocusEffect,
@@ -15,6 +12,7 @@ import CinemaPicker from "../../features/home/components/cinema-picker/cinema-pi
 import { selectUser } from "../../store/auth/auth.selector";
 import { setSelected } from "../../store/cinema/cinema.reducer";
 import { setCurrentNestedScreenName } from "../../store/screen-name/nested-screen-name.reducer";
+import { nestedScreenName } from "../../store/screen-name/nested-screen-name.selector";
 
 import { HomeScreen } from "../../features/home/screens/home.screen";
 
@@ -31,6 +29,7 @@ export const HomeNavigator = ({ route }) => {
   const currentScreen = getFocusedRouteNameFromRoute(route) ?? "Explorateur";
 
   const user = useSelector(selectUser);
+  const currentNestedScreenName = useSelector(nestedScreenName);
 
   useEffect(() => {
     if (user) {
@@ -65,6 +64,7 @@ export const HomeNavigator = ({ route }) => {
         selectedCinema={selectedCinema}
         handleCinemaChange={handleCinemaChange}
         currentScreen={currentScreen}
+        nestedScreenName={currentNestedScreenName}
       />
       <HomeStack.Navigator
         screenOptions={{

@@ -1,6 +1,5 @@
 import React from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { getFocusedRouteNameFromRoute } from "@react-navigation/native";
 
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 //import { createMaterialBottomTabNavigator } from "@react-navigation/material-bottom-tabs";
@@ -43,10 +42,6 @@ const createScreenOptions = ({ route }) => {
   };
 };
 
-const SettingsNavigator = () => {
-  return null;
-};
-
 export const AppNavigator = ({ navigation }) => {
   const user = useSelector(selectUser);
   const isAuthenticated = useSelector(selectIsAuthenticated);
@@ -69,7 +64,6 @@ export const AppNavigator = ({ navigation }) => {
       screenOptions={createScreenOptions}
     >
       <Tab.Screen name="Home" component={HomeNavigator} />
-      <Tab.Screen name="Settings" component={SettingsNavigator} />
       <Tab.Screen name="Profile" component={UserProfileScreen} />
     </Tab.Navigator>
   );

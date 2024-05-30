@@ -1,5 +1,5 @@
 import React from "react";
-import { View, ScrollView, FlatList } from "react-native";
+import { FlatList } from "react-native";
 
 import { CinemaOverviewFeatures } from "../components/cinema-overview-features/cinema-overview-features.component";
 

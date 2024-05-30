@@ -1,8 +1,5 @@
 import React, { useMemo } from "react";
-import { useSelector } from "react-redux";
 import { Picker } from "@react-native-picker/picker";
-
-import { nestedScreenName } from "../../../../store/screen-name/nested-screen-name.selector";
 
 import { PickerContainer, StyledPicker } from "./cinema-picker.styles";
 
@@ -12,28 +9,36 @@ const screenRights = {
   unitcardstats: ["burnedCardReport"],
 };
 
+const filterCinemas = (cinemas, currentScreen, requiredRights) => {
+  const lowercaseCurrentScreen = currentScreen.toLowerCase();
+  const shouldFilter = lowercaseCurrentScreen !== "explorateur";
+
+  return cinemas.filter((cinema) => {
+    if (shouldFilter && cinema.rights) {
+      return requiredRights.some((right) => cinema.rights[right]);
+    }
+    return true;
+  });
+};
+
 const CinemaPicker = ({
   userCinemas,
   selectedCinema,
   handleCinemaChange,
   currentScreen,
+  nestedScreenName,
 }) => {
-  const nestedScreen = useSelector(nestedScreenName)?.toLowerCase();
+  const nestedScreen = nestedScreenName?.toLowerCase();
   const requiredRights = useMemo(
     () => screenRights[nestedScreen] || [],
     [nestedScreen]
   );
 
-  const filteredCinemas = userCinemas.filter((cinema) => {
-    const lowercaseCurrentScreen = currentScreen.toLowerCase();
-    const shouldFilter = lowercaseCurrentScreen !== "explorateur";
-
-    if (shouldFilter && cinema.rights) {
-      return requiredRights.some((right) => cinema.rights[right]);
-    }
-
-    return true;
-  });
+  const filteredCinemas = filterCinemas(
+    userCinemas,
+    currentScreen,
+    requiredRights
+  );
 
   return (
     <PickerContainer>
@@ -49,4 +54,5 @@ const CinemaPicker = ({
   );
 };
 
+export { CinemaPicker };
 export default CinemaPicker;
